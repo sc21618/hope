@@ -34,7 +34,7 @@
     studio:openStudio,sent:loadSentSeats,invite:loadInviteView,gift:loadGiftView,blessing:loadBlessingView,unlock:loadUnlock,giftletter:loadGiftLetter};
   function stopSession(message){
     if(stopped)return;
-    stopped=true;++viewEpoch;velvet?.reset();cancelBridge?.();newPurchaseApproval=null;
+    stopped=true;++viewEpoch;velvet?.reset();window.HopeJSound?.off();cancelBridge?.();newPurchaseApproval=null;
     window.HopeJCheckout?.dismiss();if($('j-navigation'))$('j-navigation').hidden=true;
     mobile.forgetHistory();
     mobile.closeSheet();clearShareCard();clearPrivateStudioDom();clearVendor();wipePanels();
@@ -351,22 +351,6 @@
       cancelBridge=()=>settle({ok:false});
       if(window.WeixinJSBridge)run();else document.addEventListener('WeixinJSBridgeReady',run);
     });
-  }
-
-  function playGentleChime() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = 528;
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.6);
-    } catch (_) {}
   }
 
   // ---- 1. Checkout (Fixes C09: never drop checkout_intent on UNPAID or bridge non-ok!) ----
@@ -1771,7 +1755,6 @@
     showView('invite',token);
     if(window.HopeJAssets)await activateScreen('invite');
     $('invite-unbox').hidden=false;$('invite-detail').hidden=true;
-    $('btn-unbox-sound').onclick = playGentleChime;
     $('btn-unbox-skip').onclick = async () => {
       const epoch=viewEpoch;
       mobile.wait('正在核对邀请…');
@@ -1838,6 +1821,7 @@
         if(epoch!==viewEpoch||stopped)return;
         if(result.status==='SEALED'){
           friends.blessing({target,info:{...info,unlock_date:result.unlock_date,remaining_days:result.remaining_days},home,checkout,done:true});
+          window.HopeJSound?.cue('stamp');
           toast('你的祝福已封存');
         }
       }catch(e){if(epoch===viewEpoch&&!stopped)mobile.failure(e);}

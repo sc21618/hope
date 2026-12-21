@@ -34,6 +34,7 @@ window.HopeJMotion=(()=>{
   function route(name){
     reset();
     body.toggleAttribute('data-j-customer',routes.has(name));
+    window.HopeJSound?.route();
   }
   // The lid and the foot use complementary cuts of the project's own gift.
   // Between them is an unmarked envelope. It never contains the writer's text.
@@ -102,6 +103,7 @@ window.HopeJMotion=(()=>{
   }
   function parcel(root,kind){
     const stage=root?.querySelector?.('.gift-stage');
+    if(stage?.isConnected)window.HopeJSound?.cue(kind==='invitation'?'invite':kind);
     const scene=prepare(stage);
     if(!scene)return;
     if(kind==='seal'){
@@ -111,6 +113,7 @@ window.HopeJMotion=(()=>{
   function peek(box,on){
     const stage=box?.closest('.gift-stage');
     if(on){
+      window.HopeJSound?.cue('ribbon');
       const scene=prepare(stage);
       if(scene){run(stage,scene,1.95,true);pulse(8);}
     }else if(boxes.has(stage))run(stage,boxes.get(stage),-2.45);
@@ -137,6 +140,7 @@ window.HopeJMotion=(()=>{
       if(dx<8||dx<=dy)return;
       drag.scene=prepare(drag.stage);
       if(!drag.scene){release();return;}
+      window.HopeJSound?.cue('ribbon');
     }
     const amount=Math.min(1,dx/100);
     seek(drag.scene,amount);
@@ -153,16 +157,19 @@ window.HopeJMotion=(()=>{
   else reduced?.addListener?.(reset);
 
   // Only actual changes, never the initial preselected tier, payment or consent.
+  function picked(){pulse(7);window.HopeJSound?.cue('pick');}
   document.addEventListener('change',event=>{
-    if(event.isTrusted&&event.target.matches('.answers input:checked,.j-choice-list input:checked'))pulse(7);
+    if(event.isTrusted&&event.target.matches('.answers input:checked,.j-choice-list input:checked'))picked();
   });
-  document.addEventListener('click',event=>{
+  // Observe before mobile.js consumes a bound button's document click.
+  window.addEventListener('click',event=>{
     const b=event.target.closest?.('[data-outcome][aria-pressed=false]');
-    if(b&&event.isTrusted&&!b.disabled)pulse(7);
+    if(b&&event.isTrusted&&!b.disabled)picked();
   },true);
   function tier(previous,next){
-    if(!allowed()||!previous||!next||previous===next)return;
-    pulse(7);
+    if(!previous||!next||previous===next)return;
+    picked();
+    if(!allowed())return;
     const art=next.querySelector('.art');
     if(!art?.animate)return;
     const delta=previous.getBoundingClientRect().left-next.getBoundingClientRect().left;

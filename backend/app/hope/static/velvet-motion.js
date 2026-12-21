@@ -80,7 +80,9 @@ window.HopeVelvetMotion=(()=>{
     reset,previewReset,hideOpen,invitationCard,
     enter(name){if(['home','studio','invite','unlock','sent'].includes(name))play($('view-'+name),'enter');},
     seal:(published)=>play(published||$('seal-velvet-gift'),'seal'),
-    openJ:(published,first)=>{if(first)play(published,'open');},
+    openJ:(published,first)=>{
+      if(first&&published){play(published,'open');window.HopeJSound?.cue('read');}
+    },
     open(celebrate,papers){
       $('open-velvet-stage').hidden=false;
       if(celebrate){
