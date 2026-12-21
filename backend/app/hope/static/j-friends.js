@@ -37,7 +37,10 @@ window.HopeJFriends=(()=>{
     else top.append(document.createElement('span'));
     if(onBack)top.firstChild.insertAdjacentHTML('afterbegin',icon('back'));
     top.insertAdjacentHTML('beforeend','<h2>'+e(heading)+'</h2>'+side);
-    if(!side)top.append(document.createElement('span'));
+    if(!side){
+      const audio=(id==='13'||id==='20')&&window.HopeJSound?.button(true);
+      top.append(audio||document.createElement('span'));
+    }
     page.append(top);
     if(style.includes('free'))page.insertAdjacentHTML('beforeend',body);
     else page.insertAdjacentHTML('beforeend','<div class="paper">'+body+'</div>');
