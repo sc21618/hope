@@ -259,7 +259,12 @@ const note='这句便笺等你明年再读',gift='我希望你保持好奇',bles
       await stage.scrollIntoViewIfNeeded();
       const b=await stage.boundingBox(), start={x:b.x+b.width/2-48,y:b.y+b.height/2,id:2};
       await sendTouch('touchStart',[start]);
-      await sendTouch('touchMove',[{...start,x:start.x+95}]);
+      // A zero-duration 95px fling suppresses Chromium's next native click.
+      // Move over real frames, decelerate, then lift as in a slow ribbon pull.
+      for(const dx of [16,39,63,75,86,91,95]){
+        await sendTouch('touchMove',[{...start,x:start.x+dx}]);
+        await guest.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+      }
       if(!reduced){
         await parcel.waitFor({state:'visible'});
         assert.equal(await parcel.getAttribute('aria-hidden'),'true');
