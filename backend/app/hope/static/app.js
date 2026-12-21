@@ -1020,10 +1020,12 @@
       $('j-wish')?.focus();
     };
     const tone=async()=>{
-      const [choice]=await mobile.form('换一次语气',[field('输入「温柔」或「坚定」',{required:true,max:2})],
-        '继续','这段已保存的愿望会交给 Kimi 润色，每席限一次。')||[];
+      if($('draft-text').value.trim()!==seenText)return toast('请先保存你刚修改的原句，再换语气。');
+      const [choice]=await mobile.form('换一次语气',[field('你想怎么说？',{required:true,choices:[
+        {label:'温柔',value:'gentle'},{label:'坚定',value:'firm'},
+      ]})],'请 AI 润色','只把已保存的这句话交给 Kimi 润色。每席只能成功换一次语气。')||[];
       if(!isCurrent()||!choice||guideBusy)return;
-      const id=({'温柔':'btn-tone-gentle','坚定':'btn-tone-firm'})[choice.trim()];
+      const id=({'gentle':'btn-tone-gentle','firm':'btn-tone-firm'})[choice];
       if(!id)return toast('请选择温柔或坚定');
       if($(id).disabled)return toast('本席已使用过换语气');
       await $(id).onclick();
@@ -1032,12 +1034,14 @@
     const audience=async()=>{
       const targets=[...$('share-companions').querySelectorAll('button')];
       if(!targets.length)return decide('提前分享这一句','暂无已领取的自填同伴可分享。','返回');
-      const summary=targets.map((b,i)=>(i+1)+' · '+b.textContent).join('\n');
-      const [number]=await mobile.form('提前分享这一句',[field('选择同伴的编号',{mode:'numeric',required:true,pattern:'[1-5]',max:1})],
-        '核对分享对象',summary+'\n只分享这一句，不分享问答与简析。')||[];
-      if(!isCurrent()||!number||guideBusy)return;
-      const button=targets[Number(number)-1];
-      if(!button)return toast('没有这个编号的同伴');
+      if(!$('draft-text').value.trim())return toast('请先写下一句愿望');
+      // A choice opens J17 only. The original button still owns the authorized recipient and confirmation.
+      const choices=targets.map((b,i)=>({label:b.textContent,value:String(i)}));
+      const [choice]=await mobile.form('提前分享这一句',[field('先让谁读到？',{required:true,choices})],
+        '核对分享对象','只分享正文，问答与简析保密。下一步再确认发送。')||[];
+      if(!isCurrent()||!choice||guideBusy)return;
+      const button=targets[Number(choice)];
+      if(!button||!button.isConnected)return toast('同伴列表已更新，请重新选择。');
       await button.onclick();
       if(isCurrent())renderJStudio();
     };

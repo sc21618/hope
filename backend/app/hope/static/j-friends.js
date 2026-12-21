@@ -330,8 +330,10 @@ window.HopeJFriends=(()=>{
     const remaining=data.seats.filter(s=>!s.is_used&&!s.write_window_ended).length;
     const pending=data.seats.filter(s=>!s.is_used&&!s.write_window_ended&&s.active_invite_token).length;
     const unsent=remaining-pending;
-    const label=pending&&unsent?unsent+' 份可送出，'+pending+' 份等领取':pending?'还有 '+pending+' 份等领取':unsent?'还有 '+unsent+' 份可送出':'已购同伴名额';
-    return '<div class="salute"><h3>'+e(label)+
+    const label=pending&&unsent
+      ? '<span>'+unsent+' 份可送出，</span><span>'+pending+' 份等领取</span>'
+      : pending?'还有 '+pending+' 份等领取':unsent?'还有 '+unsent+' 份可送出':'已购同伴名额';
+    return '<div class="salute"><h3>'+label+
       '</h3><p>共同开封日　'+e(date(data.unlock_date))+'</p>'+gift+'</div>';
   }
   function sentItem(s){

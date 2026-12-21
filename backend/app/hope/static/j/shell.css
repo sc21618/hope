@@ -4,6 +4,13 @@ body.hope-j{background:#4a101d}
 .hope-j #page-views{margin:0;padding:0}
 .hope-j .j-screen{min-height:max(820px,calc(100svh - 60px))}
 .hope-j .topbar{margin:0}
+/* Short-lived receipts must leave the main action legible after a save or seal. */
+.hope-j .toast {
+  top:calc(56px + env(safe-area-inset-top));bottom:auto;margin:0;
+  max-width:min(350px,calc(100% - 40px));overflow-wrap:anywhere;
+  background:#521323;color:#fff8ea;border:1px solid #cea671;
+  box-shadow:0 3px 12px #35061736;text-align:center;
+}
 .hope-j .j-screen .brand{color:inherit}
 .hope-j fieldset.j-contents{display:contents}
 .hope-j .j-screen .inline-status{margin:8px 0;padding:9px 12px;text-align:left;border-radius:6px;background:#fff6db;color:#643c25;font:13px/1.5 var(--body)}
