@@ -2,6 +2,8 @@
 
 配套[产品需求](product-requirements.md)。首版采用微信内移动 H5、认证企业服务号、JSAPI 支付、普通分账、FastAPI、PostgreSQL 和独立后台任务。以微信确认的支付记录发放权益，按人和具体内容授权开封。分账、封存和短信各有独立结果。
 
+顾客端的[画面与手势](h5-j-motion.md)和[可选音效](h5-j-sound.md)只响应界面及已确认的结果。静音、资源失败或浏览器不支持时，交易、封存和开封流程保持一致。
+
 ## 1. 交易 PR 的复用范围
 
 对照[原主线文档 c1c696b](https://github.com/sc21618/hope/commit/c1c696b4e98f020729972120db820ecc975ea5cc)和[交易 PR #1](https://github.com/sc21618/hope/pull/1) 的 [9e0e7cb](https://github.com/sc21618/hope/commit/9e0e7cb476678cee6bdb397994ca0a9ba871360a)。表中现状来自静态核对。后文为开发目标，尚未完成迁库、压测或真实微信联调。交易分支有新提交时再核对差异。

@@ -17,6 +17,7 @@ window.HopeMobile = (() => {
   const fallbackState=new WeakMap();
   function openDialog(d){
     priorFocus=document.activeElement;overlay=d;
+    if(d.id==='j-group'||d.querySelector('.j-choice-list'))window.HopeJSound?.cue('sheet');
     if(typeof d.showModal==='function'){if(!d.open)d.showModal();return;}
     const regions=[...document.querySelectorAll(fallbackRegions)];
     const containingRegion=regions.find(region=>region.contains(d));

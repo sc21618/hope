@@ -2,6 +2,8 @@
 
 设计源为本仓库 [PR #7 固定设计稿](https://github.com/sc21618/hope/blob/d803e89a830f77bb6d4d33a80d6670dd5ed72db4/design/j/README.md) 与 [PR #8 累计固定设计稿](https://github.com/sc21618/hope/blob/7ec7698c3e57c41692c02c6cf37a852b40d9306c/design/j/README.md)。视觉开发最初基于含 PR #6 的 `3cced2e9`；本次合并复核基于已合入 PR #9 的主线 `22e4eff1`，不以设计分支替换业务。两份设计 PR 的文件、独立演示导航和模拟资料不进入正式应用。J 的纸框、色值、字号、图形、丝带来自上述源文件；礼盒复用本项目原有 WebP，字体延用原有子集，转换为 WOFF2。许可和原作者见 `backend/app/hope/static/j/assets/OFL.txt`。
 
+[顾客端动效与逐页取舍](h5-j-motion.md)覆盖 J01 至 J32，包含操作反馈、封存与开封的对应动作、减少动态效果和真机验收。
+
 ## 哪些有原稿，哪些需要补
 
 累计稿覆盖 J01–32 顾客、J33–36 摊主和运营七个视图。[PR #11 的验收记录](https://github.com/sc21618/hope/pull/11)里，17 指按补充参考图检查的实际状态。顾客端的 32 个编号都能在原稿中定位。该记录只适用于当时的实现，不能推断当前整套画面与原稿逐像素一致。
