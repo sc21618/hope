@@ -228,6 +228,7 @@
     if(stopped||parked)throw stale();
     window.HopeJCheckout?.dismiss();
     velvet?.reset();
+    window.HopeJMotion?.route(name);
     ++viewEpoch;cancelBridge?.();newPurchaseApproval=null;
     if(name!=='vendor' && vendorPage)clearVendor();
     if(name!=='studio')clearPrivateStudioDom();
@@ -768,7 +769,9 @@
       new URL('/h5',location.origin).href);
     if(current&&panel==='arrival'&&current.is_unlocked&&current.has_unlockable_content){
       list.replaceChildren(j.arrival(current,{open:()=>loadUnlock(expId,current.sealed_wish_id),
-        share:current.can_save_return_card?()=>share(current,true):null,back:homeBack}));return;
+        share:current.can_save_return_card?()=>share(current,true):null,back:homeBack}));
+      window.HopeJMotion?.parcel(list,'arrival');
+      return;
     }
     if(current&&panel==='reminder'&&!current.is_unlocked&&current.has_unlockable_content&&
       !['ACTIVE','SENDING','UNKNOWN_PENDING_QUERY'].includes(current.sms_reminder_status)){
@@ -1153,7 +1156,10 @@
       };
       const save=()=>showShareCard('保存纪念票',ticketUrl,new URL('/h5',location.origin).href,'长按图片保存。票上没有愿望正文。');
       const root=journey.sealed({...res,ticketUrl},{mine:loadHome,save,bless});
-      if(celebrate&&!res.idempotent)velvet?.seal(root);
+      if(celebrate&&!res.idempotent){
+        velvet?.seal(root);
+        window.HopeJMotion?.parcel(root,'seal');
+      }
       api('/api/hope/wishes/mine').then(list=>{
         if(myEpoch!==studioEpoch||!studioSealed||$('view-studio').hidden||root?.dataset.jPage!=='06')return;
         const item=list.items.find(item=>item.experience_id===expId);
@@ -1790,8 +1796,9 @@
           }
           if(epoch===viewEpoch)return openStudio(reply.seat_id,reply.experience_id);
         };
-        friends.invite({target:box,info:{...info,deadline:bjTime(info.write_deadline_at)},
+        const invitation=friends.invite({target:box,info:{...info,deadline:bjTime(info.write_deadline_at)},
           claim:()=>claim(),note:()=>claim(true),studio:()=>openStudio(info.seat_id,info.experience_id),home:loadHome,checkout:loadCheckout});
+        if(info.status==='CLAIMABLE')window.HopeJMotion?.parcel(invitation,'invitation');
       } finally {if(epoch===viewEpoch)mobile.wait('');}
     };
   }

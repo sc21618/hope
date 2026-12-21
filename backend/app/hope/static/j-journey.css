@@ -10,11 +10,9 @@
 
 
 @media (prefers-reduced-motion: no-preference) {
-  .j-screen[data-velvet-motion="seal"] .gift-stage .package { animation: j-ticket-settle 460ms ease-out; }
-  .j-screen[data-velvet-motion="open"] .memory { animation: j-letter-settle 420ms ease-out; }
+  .j-screen[data-velvet-motion="seal"] .gift-stage:not(.j-presenting) .package { animation: j-ticket-settle 460ms ease-out; }
 }
 @keyframes j-ticket-settle { from { transform: translateY(-6px) scale(1.03); } to { transform: none; } }
-@keyframes j-letter-settle { from { transform: translateY(5px); } to { transform: none; } }
 .j-screen .j-unsaved { color: #795747; font-size: 12px; }
 
 /* The official handwritten reveal has no invented comparison or staff line. */

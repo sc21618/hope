@@ -53,6 +53,9 @@ window.HopeJJourney = (() => {
       current=document.createElement('article');current.id='j-'+id+'-screen';view.append(current);
     }
     const changed=current.dataset.jPage!==page||current.className!=='j-screen '+cls;
+    // Repainting an unchanged draft (save/share) must not replay the question.
+    const answered=current.querySelector('.j-guide-actions[aria-busy=true]');
+    current.toggleAttribute('data-j-cue',id==='studio'&&(changed||!!answered));
     current.className='j-screen '+cls;
     current.dataset.jPage=page;
     current.innerHTML=inner;
@@ -92,6 +95,7 @@ window.HopeJJourney = (() => {
       if(b.hidden&&['ask','finish','hand','keep','retry'].includes(b.dataset.jAct)){b.hidden=false;b.disabled=true;}
       if(b.dataset.jAct==='inspire')b.disabled=true;
     });
+    screen.removeAttribute('data-j-cue');
     screen.querySelector('.actions')?.setAttribute('aria-busy','true');
     return screen;
   };

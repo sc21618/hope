@@ -19,8 +19,8 @@ window.HopeVelvetMotion=(()=>{
   }
   const preview=$('velvet-preview-button'), box=$('invite-velvet-gift');
   let held=null, tapPreview=false, suppressPointerClick=false, timer=null;
-  function showPreview(){box?.setAttribute('data-preview','');}
-  function hidePreview(){box?.removeAttribute('data-preview');}
+  function showPreview(){box?.setAttribute('data-preview','');window.HopeJMotion?.peek(box,true);}
+  function hidePreview(){box?.removeAttribute('data-preview');window.HopeJMotion?.peek(box,false);}
   function previewReset(suppress=false){
     if(held && suppress)suppressPointerClick=true;
     held=null;tapPreview=false;clearTimeout(timer);hidePreview();
@@ -63,7 +63,7 @@ window.HopeVelvetMotion=(()=>{
   }
   function reset(){
     for(const el of active.keys())stop(el);
-    previewReset(true);
+    previewReset(true);window.HopeJMotion?.reset();
   }
   function hideOpen(){$('open-velvet-stage').hidden=true;}
   function invitationCard(fresh){
